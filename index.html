@@ -136,8 +136,7 @@ var R=[
 ["Le succès n’est pas un accident : c’est du travail, de la persévérance et l’amour de ce que l’on fait.","💡 Le conseil du coach (attribution à Pelé non confirmée)."],
 ["24 cases, 24 victoires : tu es un(e) vrai(e) champion(ne). Bravo d’avoir joué jusqu’au bout !","🏆 Le coach"]
 ];
-localStorage.removeItem("sf-med");
-localStorage.removeItem("sf-star");
+
 var $=function(i){return document.getElementById(i)},KM="sf-med",KS="sf-star",med={},star={},cur=0;
 try{med=JSON.parse(localStorage.getItem(KM)||"{}")||{}}catch(e){med={}}
 try{star=JSON.parse(localStorage.getItem(KS)||"{}")||{}}catch(e){star={}}
