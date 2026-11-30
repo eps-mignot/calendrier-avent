@@ -144,7 +144,7 @@ function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var now=new Date(),preview=false,today=0,lastKey="";
 function upd(){now=new Date();var y=now.getFullYear();today=y<2026||(y===2026&&now.getMonth()<11)?0:(y===2026?now.getDate():99)}
 upd();lastKey=today+"-"+(now.getHours()>=21);
-setInterval(function(){upd();var k=today+"-"+(now.getHours()>=21);if(k!==lastKey){lastKey=k;render()}},60000);
+setInterval(function(){upd();var k=today+"-"+(now.getHours()>=21);if(k!==lastKey){lastKey=k;render()}if($("dlg").open){$("ev").hidden=!(evening(cur)&&!med[cur])}},60000);
 function isOpen(d){return preview||d<=today}
 function evening(d){return preview||d<today||(d===today&&now.getHours()>=21)}
 function count(o){var c=0;for(var k in o)if(o[k])c++;return c}
