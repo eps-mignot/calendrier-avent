@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- Calendrier de l’Avent du sport – © 2026 EPS by Mignot. Tous droits réservés. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="M. Mignot – EPS">
+<meta name="copyright" content="© 2026 EPS by Mignot">
+<meta name="robots" content="noindex">
+<title>[TEST] Calendrier de l’Avent du sport – Les réussites du sport français</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eaf4fb;--ink:#14213d;--card:#fff;--door:#e63946;--door2:#c42b38;--done:#2a9d8f;--gold:#ffb703;--muted:#5a6b85;--lock:#b9c6d8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a30;--ink:#f1f6fc;--card:#1b2b4a;--muted:#a9b8d0;--lock:#34476a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a30;--ink:#f1f6fc;--card:#1b2b4a;--muted:#a9b8d0;--lock:#34476a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:20px 14px 40px}
+h1{font-size:clamp(1.5rem,6.5vw,2.2rem);line-height:1.15;margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 16px}
+.bar{background:var(--card);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.cnt{display:flex;justify-content:space-between;font-weight:bold;margin-bottom:6px}
+.track{height:12px;background:var(--lock);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--done),var(--gold));transition:width .5s}
+.msg{text-align:center;background:var(--card);border-radius:14px;padding:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.door{aspect-ratio:1;border:0;border-radius:14px;background:var(--door);color:#fff;font:bold 1.6rem/1 "Trebuchet MS",Verdana,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:inset 0 -5px 0 var(--door2)}
+.door:active{transform:scale(.94)}
+.door small{font-size:.95rem;font-weight:normal}
+.door.today{background:var(--gold);color:#14213d;box-shadow:inset 0 -5px 0 #d99500;animation:pulse 1.6s ease-in-out infinite}
+.door.done{background:var(--done);box-shadow:inset 0 -5px 0 #1f7a6f}
+.door.lock{background:var(--lock);color:var(--muted);box-shadow:none;cursor:not-allowed}
+.door:focus-visible,.btn:focus-visible,.ans:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.by{margin:-10px 0 16px;font-size:.9rem}
+.sig{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.8rem;opacity:.85}
+.foot{margin-top:18px;text-align:center;color:var(--muted);font-size:.9rem}
+dialog{border:0;border-radius:20px;padding:0;width:min(94vw,460px);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.6)}
+.in{padding:20px 18px;text-align:center}
+.em{font-size:3rem;line-height:1}
+.in h2{margin:6px 0 2px;font-size:1.35rem}
+.day{color:var(--muted);margin:0 0 8px;font-size:.9rem}
+.txt{text-align:left;font-size:1.02rem;margin:10px 0}
+.q{font-weight:bold;text-align:left;margin:12px 0 6px}
+.ans{display:block;width:100%;text-align:left;border:2px solid var(--lock);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;margin:6px 0;font:inherit;cursor:pointer}
+.ans.ok{background:var(--done);border-color:var(--done);color:#fff}
+.ans.ko{border-color:var(--door)}
+.fb{border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left}
+.fb.win{background:var(--gold);color:#14213d;font-weight:bold}
+.fb.no{background:var(--bg);color:var(--door);font-weight:bold}
+.fb.pap{background:var(--bg);border:2px dashed var(--gold);color:var(--ink)}
+.ph{font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.pq{font-style:italic;font-size:1.05rem}
+.pa{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.fb.info{background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:11px;font:bold 1rem "Trebuchet MS",Verdana,sans-serif;cursor:pointer;margin-top:8px;background:var(--done);color:#fff}
+.btn.alt{background:var(--lock);color:var(--ink)}
+.bonus{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:12px;text-align:left;font-size:.95rem}
+.cm{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.shake{animation:shake .35s 2}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.door.today,.shake{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>🏅 Les réussites du sport français</h1>
+<p class="sub">Le calendrier de l’Avent du sport : une question par jour, du 1er au 24 décembre !</p>
+<p class="sub by">Proposé par M. Mignot</p>
+<div class="bar"><div class="cnt"><span id="c1"></span><span id="c2"></span></div><div class="track"><div class="fill" id="fl"></div></div></div>
+<div class="msg" id="msg"></div>
+<div class="grid" id="g"></div>
+<p class="foot">Une bonne réponse = une médaille 🏅. Le défi sportif du jour est un bonus ⭐. La réponse du soir s’affiche à partir de 21 h.</p>
+<p class="sig">EPS by Mignot · © 2026</p>
+</main>
+<dialog id="dlg"><div class="in">
+<div class="em" id="e"></div><h2 id="t"></h2><p class="day" id="d"></p>
+<p class="txt" id="x"></p><p class="q" id="q"></p><div id="as"></div>
+<div id="fb"></div>
+<button class="btn alt" id="ev" hidden>💡 Voir la réponse du soir</button>
+<div class="bonus"><b>💪 Défi bonus :</b> <span id="df"></span><br><small>Seul(e), sans matériel. Échauffe-toi un peu, et arrête si tu as mal.</small>
+<button class="btn" id="st"></button></div>
+<button class="btn alt" id="cl">Fermer</button>
+<p class="cm">💬 Tu peux aussi commenter sur le blog !</p>
+</div></dialog>
+<script>
+// [jour, émoji, titre, texte, question, [3 réponses], index bonne réponse, explication, défi bonus]
+var D=[
+[1,"⚽","Zinédine Zidane et les Bleus de 1998","En finale de la Coupe du monde 1998, Zinédine Zidane marque deux buts de la tête. La France remporte sa toute première Coupe du monde, au Stade de France.","Quelle équipe la France a-t-elle battue en finale ?",["Le Brésil","L’Italie","La Croatie"],0,"Le Brésil : la France gagne 3-0.","Squats : 10 squats, dos droit, talons au sol. Facile : 5. Difficile : 15."],
+[2,"🏃‍♀️","Marie-José Pérec","Marie-José Pérec est l’une des plus grandes championnes françaises : elle a gagné le 400 mètres aux Jeux de 1992 et de 1996.","Dans quel sport est-elle championne olympique ?",["L’athlétisme","La natation","Le judo"],0,"L’athlétisme. Elle a aussi gagné le 200 m en 1996.","Planche : tiens 20 secondes sur les avant-bras. Facile : 10 s, genoux au sol. Difficile : 40 s."],
+[3,"⛷️","Jean-Claude Killy","En 1968, le skieur Jean-Claude Killy remporte trois médailles d’or en ski alpin aux Jeux olympiques d’hiver, organisés en France.","Dans quelle ville ont eu lieu ces Jeux ?",["Chamonix","Grenoble","Albertville"],1,"Grenoble, en 1968. Chamonix (1924) et Albertville (1992) ont aussi accueilli les Jeux d’hiver.","Jumping jacks : 20 jumping jacks. Facile : 10. Difficile : 30."],
+[4,"🏊‍♀️","Laure Manaudou","Laure Manaudou est la grande star de la natation française des années 2000. Aux Jeux d’Athènes, en 2004, elle remporte l’or.","Quelle épreuve gagne-t-elle ?",["Le 400 m nage libre","Le 100 m dos","Le 50 m papillon"],0,"Le 400 m nage libre. Elle rapporte aussi une médaille d’argent et une de bronze.","Pompes : 8 pompes. Facile : sur les genoux ou contre un mur. Difficile : 12."],
+[5,"🏎️","Alain Prost","Alain Prost, surnommé « le Professeur », est l’un des plus grands pilotes de Formule 1 de l’histoire.","Combien de titres de champion du monde a-t-il gagnés ?",["2","4","7"],1,"Quatre titres : 1985, 1986, 1989 et 1993.","Fentes : 6 fentes par jambe, en alternant. Facile : 4. Difficile : 10."],
+[6,"🎾","Suzanne Lenglen","Suzanne Lenglen domine le tennis mondial dans les années 1920. Un grand court porte aujourd’hui son nom.","Dans quel tournoi se trouve le court Suzanne-Lenglen ?",["Wimbledon","Roland-Garros","US Open"],1,"À Roland-Garros, à Paris.","La chaise : dos au mur, cuisses à l’horizontale, tiens 20 secondes. Facile : 10 s. Difficile : 40 s."],
+[7,"🎾","Yannick Noah","En 1983, Yannick Noah remporte Roland-Garros. C’est un moment mythique du tennis français.","Sur quelle surface se joue Roland-Garros ?",["Le gazon","La terre battue","Le dur"],1,"La terre battue, qui donne la fameuse couleur orange.","Montées de genoux : 30 secondes sur place. Facile : en marchant. Difficile : 45 s."],
+[8,"🎾","Amélie Mauresmo","En 2006, Amélie Mauresmo remporte deux tournois du Grand Chelem : l’Open d’Australie et un célèbre tournoi sur gazon, à Londres.","Quel est ce tournoi londonien ?",["Roland-Garros","Wimbledon","L’US Open"],1,"Wimbledon, le plus ancien tournoi de tennis du monde.","Gainage latéral : 15 secondes de chaque côté. Facile : genou au sol. Difficile : 25 s."],
+[9,"🏀","Tony Parker","Le meneur de jeu Tony Parker a longtemps brillé en NBA, la grande ligue américaine de basket.","Avec quel club a-t-il gagné quatre titres de champion ?",["Les Lakers","Les Spurs","Les Bulls"],1,"Avec les San Antonio Spurs : 2003, 2005, 2007 et 2014.","Squats sautés : 8 squats avec un petit saut. Facile : squats simples. Difficile : 12."],
+[10,"⚽","L’Olympique lyonnais féminin","Les joueuses de l’Olympique lyonnais ont dominé le football féminin européen pendant des années.","Combien de Ligues des champions ont-elles gagnées ?",["3","5","8"],2,"Huit titres, un record pour un club.","Pont fessier : allongé(e) sur le dos, soulève le bassin 12 fois. Facile : 8. Difficile : sur une jambe, 6 par jambe."],
+[11,"🚗","Sébastien Loeb","Sébastien Loeb est une légende du rallye. Entre 2004 et 2012, il gagne le championnat du monde chaque année.","Combien de titres mondiaux d’affilée a-t-il gagnés ?",["3","6","9"],2,"Neuf titres consécutifs : un record.","Grimpeur : en position de pompe, ramène les genoux vers la poitrine pendant 20 secondes. Facile : lentement. Difficile : 40 s."],
+[12,"🤺","Laura Flessel","Laura Flessel, surnommée « la Guêpe », est une immense championne d’escrime. Elle a remporté plusieurs médailles olympiques.","Quel sport pratique-t-elle ?",["L’escrime","Le tir à l’arc","Le badminton"],0,"L’escrime, à l’épée.","Abdos : 12 relevés de buste, mains croisées sur la poitrine. Facile : 8. Difficile : 20."],
+[13,"🚴","Bernard Hinault","Bernard Hinault, surnommé « le Blaireau », a dominé le Tour de France à la fin des années 1970 et dans les années 1980.","Combien de fois l’a-t-il gagné ?",["3","5","7"],1,"Cinq victoires : 1978, 1979, 1981, 1982 et 1985.","Pompes : 10 pompes. Facile : sur les genoux ou contre un mur. Difficile : 15."],
+[14,"🤾‍♀️","Les Bleues du handball","L’équipe de France féminine de handball est l’une des meilleures du monde. Aux Jeux de Tokyo, disputés en 2021, elle monte sur la plus haute marche du podium.","Quelle médaille gagnent-elles ?",["L’or","L’argent","Le bronze"],0,"L’or : les Bleues sont championnes olympiques !","Superman : allongé(e) sur le ventre, lève bras et jambes, tiens 10 secondes, 3 fois. Facile : 5 s. Difficile : 15 s."],
+[15,"🎯","Martin Fourcade","Martin Fourcade skie à toute vitesse, puis tire à la carabine sur des cibles. Il a gagné cinq titres olympiques.","Comment s’appelle ce sport ?",["Le biathlon","Le pentathlon","Le triathlon"],0,"Le biathlon : ski de fond et tir.","Burpees : 5 burpees. Facile : sans saut ni pompe. Difficile : 10."],
+[16,"🏂","Perrine Laffont","En 2018, aux Jeux de Pyeongchang, Perrine Laffont devient championne olympique sur une piste pleine de bosses et de sauts.","Dans quelle discipline est-elle championne olympique ?",["Le ski de bosses","Le patinage artistique","Le saut à ski"],0,"Le ski de bosses : on descend en enchaînant bosses et sauts.","Squats : 20 squats, sans te presser. Facile : 10. Difficile : 30."],
+[17,"🥋","Teddy Riner","Teddy Riner est l’un des plus grands champions de l’histoire. Aux Jeux de Paris 2024, il offre à la France de nouveaux titres.","Dans quel sport est-il champion ?",["Le judo","La lutte","La boxe"],0,"Le judo.","Planche : tiens 30 secondes. Facile : 15 s, genoux au sol. Difficile : 50 s."],
+[18,"🏊‍♀️","Cassandre Beaugrand","Aux Jeux de Paris 2024, Cassandre Beaugrand gagne le triathlon : natation, vélo et course à pied, à la suite.","Dans quel fleuve les athlètes nagent-ils ?",["La Seine","La Loire","Le Rhône"],0,"La Seine, en plein Paris. Cassandre Beaugrand décroche l’or !","Fentes marchées : 5 fentes par jambe en avançant. Facile : 3. Difficile : 8."],
+[19,"🏊","Léon Marchand","Aux Jeux de Paris 2024, le nageur Léon Marchand est l’une des grandes stars de la piscine.","Combien de médailles d’or remporte-t-il ?",["1","2","4"],2,"Quatre titres olympiques : 200 m papillon, 200 m brasse, 200 m 4 nages et 400 m 4 nages.","Jumping jacks : 40 jumping jacks. Facile : 20. Difficile : 60."],
+[20,"🎿","Marie Bochet","Marie Bochet est une immense championne paralympique. Elle a remporté de nombreux titres aux Jeux paralympiques d’hiver.","Dans quel sport est-elle championne ?",["Le ski alpin","Le biathlon","Le curling"],0,"Le ski alpin handisport.","Pompes : 12 pompes, en descendant doucement. Facile : sur les genoux. Difficile : 18."],
+[21,"🏉","Antoine Dupont","Antoine Dupont, star du rugby à XV, change de format aux Jeux de Paris 2024 et devient champion olympique.","Quel sport pratique-t-il pour gagner l’or ?",["Le rugby à 7","Le football","Le handball"],0,"Le rugby à 7, avec l’équipe de France masculine.","Planche avec touche d’épaule : 10 touchers d’épaule. Facile : genoux au sol. Difficile : 16."],
+[22,"🥊","Estelle Mossely","Aux Jeux de Rio, en 2016, Estelle Mossely devient la première Française championne olympique de boxe.","Dans quel sport est-elle championne olympique ?",["La boxe","Le judo","La lutte"],0,"La boxe : un grand moment pour le sport féminin français.","Abdos bicyclette : 20 mouvements, coudes vers les genoux opposés. Facile : 12. Difficile : 30."],
+[23,"⚽","Kylian Mbappé","En 2022, au Qatar, Kylian Mbappé joue une finale de Coupe du monde extraordinaire contre l’Argentine.","Combien de buts marque-t-il dans ce match ?",["1","2","3"],2,"Trois buts, un exploit rare en finale. L’Argentine gagne finalement aux tirs au but.","Mini-circuit : 10 squats, 5 pompes, 10 jumping jacks, planche 15 secondes. Facile : moitié des répétitions."],
+[24,"🎿","Michelon, Jeanmonnot et le record de 2026","Aux Jeux d’hiver de Milan-Cortina 2026, le biathlon est la star de l’équipe de France, avec notamment Océane Michelon (argent) et Lou Jeanmonnot (bronze).","Combien de médailles la France a-t-elle gagnées au total ?",["15","23","30"],1,"23 médailles dont 8 en or, un record (le précédent était de 15). Rendez-vous en 2030 dans les Alpes françaises !","Le grand circuit : 15 squats, 10 pompes, 20 jumping jacks, planche 30 secondes. Une fois, avec fierté ! Facile : moitié des répétitions."]];
+var R=[["« L’important dans ces Olympiades, c’est moins d’y gagner que d’y prendre part. »","Ethelbert Talbot, évêque de Pennsylvanie (Londres, 1908), reprise par Pierre de Coubertin"],["Chaque petit effort d’aujourd’hui prépare le grand résultat de demain.","💡 Le conseil du coach"],["« J’ai raté plus de 9 000 tirs dans ma carrière. J’ai perdu presque 300 matchs. J’ai échoué encore et encore dans ma vie. Et c’est pour ça que je réussis. »","Michael Jordan, basketteur (publicité Nike « Failure », 1997)"],["Un petit pas chaque jour vaut mieux qu’un grand saut une fois par mois.","💡 Le conseil du coach"],["« Tu rates 100 % des tirs que tu ne tentes pas. »","Wayne Gretzky, joueur de hockey (qui disait la tenir de son père)"],["Perdre un point, ce n’est pas perdre le match. Respire et rejoue.","💡 Le conseil du coach"],["« Le sport a le pouvoir de changer le monde. »","Nelson Mandela (Laureus World Sports Awards, Monaco, 2000)"],["Ne te compare pas aux autres : compare-toi à toi-même d’hier.","💡 Le conseil du coach"],["« Je détestais chaque minute d’entraînement, mais je me disais : n’abandonne pas. Souffre maintenant et vis le reste de ta vie en champion. »","Muhammad Ali, boxeur"],["Un collectif gagne quand chacun fait briller les autres.","💡 Le conseil du coach"],["« La pression est un privilège. »","Billie Jean King, joueuse de tennis (titre de son livre, 2008)"],["Une erreur est une information : elle t’apprend ce qu’il reste à travailler.","💡 Le conseil du coach"],["« Un champion se définit non pas par ses victoires, mais par sa façon de se relever quand il tombe. »","Serena Williams, joueuse de tennis (interview, 2012)"],["Gagner ensemble est plus fort que gagner seul.","💡 Le conseil du coach"],["« Le succès est un voyage, pas une destination. Agir compte souvent plus que le résultat. »","Attribuée à Arthur Ashe, joueur de tennis"],["Croire en toi, c’est la moitié du chemin. L’autre moitié, c’est l’effort.","💡 Le conseil du coach"],["« Ce qui compte, ce n’est pas de tomber, c’est de se relever. »","Attribuée à Vince Lombardi, entraîneur de football américain"],["La victoire se construit bien avant le match : prépare-toi, le reste suivra.","💡 Le conseil du coach"],["« Nous avons tous des rêves. Pour les réaliser, il faut de la détermination, de la discipline et des efforts. »","Jesse Owens, athlète (cité dans « Jesse: The Man Who Outran Hitler »)"],["Le respect de tes partenaires et de tes adversaires fait aussi partie de la victoire.","💡 Le conseil du coach"],["« Plus vite, plus haut, plus fort – ensemble. »","Devise olympique, créée par le père Henri Didon (1891), adoptée par Pierre de Coubertin (1894) ; « ensemble » ajouté en 2021"],["Prends soin de ton corps : le repos fait aussi partie de l’entraînement.","💡 Le conseil du coach"],["« Le succès n’est pas un accident : c’est du travail, de la persévérance et l’amour de ce que l’on fait. »","Attribuée à Pelé, footballeur"],["24 cases, 24 victoires : tu es un(e) vrai(e) champion(ne). Bravo d’avoir joué jusqu’au bout !","🏆 Le coach"]];
+var $=function(i){return document.getElementById(i)},KM="sf-med",KS="sf-star",med={},star={},cur=0;
+try{med=JSON.parse(localStorage.getItem(KM)||"{}")||{}}catch(e){med={}}
+try{star=JSON.parse(localStorage.getItem(KS)||"{}")||{}}catch(e){star={}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var now=new Date(),preview=true,today=0,lastKey="";
+function upd(){now=new Date();var y=now.getFullYear();today=y<2026||(y===2026&&now.getMonth()<11)?0:(y===2026?now.getDate():99)}
+upd();lastKey=today+"-"+(now.getHours()>=21);
+setInterval(function(){upd();var k=today+"-"+(now.getHours()>=21);if(k!==lastKey){lastKey=k;render()}},60000);
+function isOpen(d){return preview||d<=today}
+function evening(d){return preview||d<today||(d===today&&now.getHours()>=21)}
+function count(o){var c=0;for(var k in o)if(o[k])c++;return c}
+function render(){
+ var g=$("g");g.innerHTML="";
+ D.forEach(function(r){var d=r[0],b=document.createElement("button");b.className="door";
+  if(!isOpen(d)){b.className+=" lock";b.setAttribute("aria-disabled","true");b.innerHTML=d+"<small>🔒</small>"}
+  else{if(med[d])b.className+=" done";else if(d===today)b.className+=" today";
+   b.innerHTML=d+"<small>"+(med[d]?"🏅":"🎁")+"</small>";b.onclick=function(){show(d)}}
+  b.setAttribute("aria-label","Case du "+d+" décembre");g.appendChild(b)});
+ var m=count(med),s=count(star);
+ $("c1").textContent="🏅 "+m+" / 24";$("c2").textContent="⭐ "+s+" / 24";
+ $("fl").style.width=(m/24*100)+"%";
+ var t=$("msg");
+ if(preview)t.textContent="Mode aperçu : toutes les cases sont ouvertes.";
+ else if(today===0)t.textContent="Les cases s’ouvriront à partir du 1er décembre. Reviens vite ! ⏳";
+ else if(today>24)t.textContent="Joyeux Noël sportif à tous ! Tu peux rouvrir toutes les cases. 🎉";
+ else t.textContent="La case du jour est en or. La réponse du soir arrive à 21 h ! 🏅";
+}
+function fb(cls,txt){var f=$("fb");f.innerHTML="";if(!txt)return;var p=document.createElement("div");p.className="fb "+cls;p.textContent=txt;f.appendChild(p)}
+function lock(r,pick){var bs=$("as").children;for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(i===r[6])bs[i].className="ans ok";else if(i===pick)bs[i].className="ans ko"}}
+function bonus(d){$("st").textContent=star[d]?"⭐ Défi fait ! (annuler)":"J’ai fait le défi bonus ! 💪";$("st").className=star[d]?"btn alt":"btn"}
+function show(d){cur=d;var r=D.filter(function(x){return x[0]===d})[0];
+ $("e").textContent=r[1];$("t").textContent=r[2];$("d").textContent="Case du "+d+" décembre";
+ $("x").textContent=r[3];$("q").textContent="❓ "+r[4];$("df").textContent=r[8];
+ var a=$("as");a.innerHTML="";fb("",null);
+ r[5].forEach(function(o,i){var b=document.createElement("button");b.className="ans";b.textContent=o;b.onclick=function(){answer(r,i,b)};a.appendChild(b)});
+ $("ev").hidden=!(evening(d)&&!med[d]);
+ if(med[d]){lock(r,r[6]);fb("win","🏅 "+r[7]);reward(d)}
+ bonus(d);if(!$("dlg").open)$("dlg").showModal()}
+function reward(d){var x=R[d-1],p=document.createElement("div");p.className="fb pap";
+ var h=document.createElement("div");h.className="ph";h.textContent="🍫 Ta papillote du jour";p.appendChild(h);
+ var q=document.createElement("div");q.className="pq";q.textContent=x[0];p.appendChild(q);
+ var a=document.createElement("div");a.className="pa";a.textContent="— "+x[1];p.appendChild(a);$("fb").appendChild(p)}
+function answer(r,i,b){var d=r[0];
+ if(i===r[6]){med[d]=1;put(KM,med);lock(r,i);fb("win","🏅 Bonne réponse ! "+r[7]);reward(d);$("ev").hidden=true;render()}
+ else{b.className="ans ko shake";b.disabled=true;fb("no","Oups, essaie encore ! 🙂")}}
+$("ev").onclick=function(){var r=D.filter(function(x){return x[0]===cur})[0];lock(r,-1);fb("info","💡 Réponse du soir : "+r[5][r[6]]+". "+r[7]);$("ev").hidden=true};
+$("st").onclick=function(){if(star[cur])delete star[cur];else star[cur]=1;put(KS,star);bonus(cur);render()};
+$("cl").onclick=function(){$("dlg").close()};
+render();
+</script>
+</body>
+</html>
